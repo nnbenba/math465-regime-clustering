@@ -1,0 +1,7 @@
+method,k,silhouette (W1 space),forward 20-day vol eta2,switches,test days per regime (low to high vol),COVID: first day in top regime
+"Diffusion map, t = 1000 (validation-selected)",3,0.439468682236087,0.03613894040927612,15,368/271/117,2020-03-13
+"Diffusion map, t = 100 (original configuration)",3,0.48587582474727464,0.05190258209970944,11,367/307/82,2020-03-16
+Prakash et al. OOS (fixed k),3,0.2502012431847442,0.1271395072421605,26,458/269/29,2020-03-13
+Prakash et al. OOS (eigengap k),2,0.2800125834931907,0.08882506605658913,24,458/298,2020-02-27
+"k-means, volatility",3,0.5066775932279174,0.08797804822827182,7,380/316/60,2020-03-13
+"k-means, vol + skew + kurtosis",3,0.051585939113117714,0.1577788472108953,27,133/522/101,2020-03-11
