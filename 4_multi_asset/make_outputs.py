@@ -74,7 +74,7 @@ oos_all.to_csv("results/summary_oos.csv", index=False)
 def table_png(path, title, headers, cells, widths, bold=(), note=None, n_text=1):
     ROW_H, HEAD_H, PAD, FS = 0.4, 0.55, 0.2, 11.5
     W = sum(widths) + 2 * PAD; top = 0.75
-    H = top + HEAD_H + ROW_H * len(cells) + (0.55 if note else 0.25)
+    H = top + HEAD_H + ROW_H * sum(c is not None for c in cells) + (0.55 if note else 0.25)
     fig = plt.figure(figsize=(W, H), facecolor="white"); ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, W); ax.set_ylim(H, 0); ax.axis("off")
     ax.text(PAD, 0.38, title, fontsize=15, fontweight="bold", va="center")
@@ -166,7 +166,7 @@ for metric, better in [("silhouette", max), ("fwd-vol eta2", max), ("switches", 
         for cfg, d in done:
             o = oos_all[oos_all.asset == cfg["name"]].set_index("method")
             ours = [m for m in o.index if m.startswith("Ours, t = 100")][0]
-            if base not in o.index or cfg["ticker"] == "^GSPC":
+            if base not in o.index or cfg["ticker"] == "^GSPC" or o.loc[base, "k"] != 3 or pd.isna(o.loc[ours, metric]):
                 continue
             n += 1
             a, b = o.loc[ours, metric], o.loc[base, metric]
@@ -259,9 +259,10 @@ for ax, metric, title in zip(axes, ["silhouette", "fwd-vol eta2"], ["Test silhou
     for sp in ("top", "right", "left"):
         ax.spines[sp].set_visible(False)
     ax.set_title(title, loc="left", fontsize=11.5, fontweight="bold")
-axes[0].legend(loc="lower center", bbox_to_anchor=(1.0, -0.2 - 0.6 / n), ncol=4, frameon=False, fontsize=9.5)
+h, l = axes[0].get_legend_handles_labels()
+fig.legend(h, l, loc="lower center", ncol=4, frameon=False, fontsize=9.5)
 fig.suptitle("Out-of-sample test by asset (k = 3 methods)", x=0.02, ha="left", fontsize=13, fontweight="bold")
-fig.tight_layout(rect=(0, 0.04, 1, 0.97))
+fig.tight_layout(rect=(0, 0.06, 1, 0.96))
 for ext in ("png", "pdf"):
     fig.savefig(f"figures/5_oos_by_asset.{ext}", dpi=200, facecolor="white")
 plt.close(fig)

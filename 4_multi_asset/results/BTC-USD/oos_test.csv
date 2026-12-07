@@ -1,0 +1,7 @@
+method,k,silhouette (W1 space),forward 20-day vol eta2,switches,test days per regime (low to high vol)
+"Diffusion map, t = 200 (validation-selected)",3,0.36753998548192474,0.008066435949854789,15,549/182/0
+"Diffusion map, t = 100 (original configuration)",3,,0.0,0,731/0/0
+Prakash et al. OOS (fixed k),3,0.03803598619951596,0.030715083967597256,11,679/49/3
+Prakash et al. OOS (eigengap k),2,0.2806871131622439,0.011480899359969432,8,702/29
+"k-means, volatility",3,0.34746164679485536,0.0008478728000519409,19,561/170/0
+"k-means, vol + skew + kurtosis",3,0.3901085867174894,0.03449704574192314,2,672/59/0
