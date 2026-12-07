@@ -1,0 +1,10 @@
+ok  1 Vol only, Gaussian       seed 0: 21 fitted objects identical; mappings and 25 test-day labels unaffected
+ok  1 Vol only, Gaussian       seed 1: 21 fitted objects identical; mappings and 25 test-day labels unaffected
+ok  2 Vol, GARCH + t(5)        seed 1000: 21 fitted objects identical; mappings and 25 test-day labels unaffected
+ok  2 Vol, GARCH + t(5)        seed 1001: 21 fitted objects identical; mappings and 25 test-day labels unaffected
+ok  3 Shape only (same vol)    seed 2000: 21 fitted objects identical; mappings and 25 test-day labels unaffected
+ok  3 Shape only (same vol)    seed 2001: 21 fitted objects identical; mappings and 25 test-day labels unaffected
+ok  4 Mixed vol + shape        seed 3000: 21 fitted objects identical; mappings and 25 test-day labels unaffected
+ok  4 Mixed vol + shape        seed 3001: 21 fitted objects identical; mappings and 25 test-day labels unaffected
+
+ALL CHECKS PASSED (168 fitted-object comparisons over 8 series)

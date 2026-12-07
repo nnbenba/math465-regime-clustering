@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{charter}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{float}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\Wone}{W_1}
+
+\title{Financial Regime Detection with Diffusion-Map Clustering\\of Rolling-Window Return Distributions}
+\author{Nesim Benba\\ \small Math 465, Fall 2026 --- Instructor: Dr.\ Xiuyan Cheng}
+\date{\small Draft, November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We propose an unsupervised method for detecting market regimes that represents each trading day by the empirical distributions of its trailing 60-day log returns and 5-day rolling volatilities, compares days with the Wasserstein-1 distance, and clusters a diffusion-map embedding of the resulting similarity graph. We compare it with the Wasserstein spectral-clustering method of Prakash et al.\ (2021), which we reimplement, and with $k$-means on summary statistics. On S\&P~500 data (2007--2020) the method produces persistent regimes whose high-volatility cluster covers 94\% of the 2008 financial crisis and 81\% of the COVID-19 crash, with 59\% fewer regime switches than $k$-means on volatility, skewness and kurtosis. On 100 held-out synthetic series with known regimes, it improves the adjusted Rand index (ARI) away from regime switches from 0.47 to 0.70 relative to Prakash et al., and wins clearly when regimes differ in distributional shape. The baseline remains better at dating regimes that differ only in volatility, but this advantage depends on retrospectively relabelling days once a change is detected; under real-time (causal) labelling our method outperforms it in every experiment (ARI 0.46 vs.\ 0.18). Ablations show that most of the gain comes from the rolling-window distributional representation rather than from the diffusion embedding itself.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+Financial markets alternate between calm and turbulent periods whose return distributions differ not only in volatility but also in skewness and tail heaviness. Identifying these \emph{regimes} without labels is useful for risk management and for regime-aware portfolio policies. Classical approaches either fit a parametric model (e.g.\ hidden Markov models) or cluster a few summary statistics. Both discard information: summary statistics compress a distribution to a handful of moments, and parametric models impose a distributional family.
+
+We instead treat each trading day as a \emph{probability distribution} --- the distribution of recent returns and recent volatilities --- and ask which days have similar distributions. Optimal-transport (Wasserstein) distances give a natural geometry on distributions, and diffusion maps (Coifman \& Lafon, 2006) give a principled low-dimensional embedding of a similarity graph in which clusters correspond to slowly mixing sets of a random walk. Regimes, which persist for months, are exactly such sets.
+
+The closest prior work is Prakash et al.\ (2021), who segment the return series with a nonparametric change-point detector and cluster the segments with spectral clustering on Wasserstein distances. Our contributions are:
+\begin{enumerate}
+  \item a rolling-window, two-channel (returns and volatility) Wasserstein representation with a diffusion-map embedding, extended with recency weighting and a tuned channel weight;
+  \item a from-scratch reimplementation of the Prakash et al.\ pipeline as a baseline;
+  \item a synthetic benchmark with known regimes, held-out evaluation, paired significance tests, and ablations that isolate which components matter;
+  \item a causal-versus-hindsight comparison showing when each method is preferable.
+\end{enumerate}
+
+%=====================================================================
+\section{Data}
+We use daily S\&P~500 closing prices (\verb|^GSPC|) from January 2007 to December 2020, which include the 2008 global financial crisis (GFC), the August 2011 sell-off, the 2015--16 correction, the late-2018 drawdown and the COVID-19 crash. Let $p_s$ be the close on day $s$ and $r_s = \log(p_s/p_{s-1})$ the daily log return.
+
+For each day $d$ we form a window of the 60 most recent prices, i.e.\ $n=59$ log returns $\{r_{d-58},\dots,r_d\}$, and the $55$ five-day rolling standard deviations
+\[
+v_j = \operatorname{sd}(r_{j-4},\dots,r_j), \qquad j = d-54,\dots,d.
+\]
+This gives 3{,}466 windows. The window is causal: day $d$'s representation uses only data up to day $d$.
+
+%=====================================================================
+\section{Method}
+\subsection{Wasserstein distance between windows}
+For one-dimensional distributions, the Wasserstein-1 distance equals the $L^1$ distance between quantile functions,
+\[
+\Wone(\mu,\nu) = \int_0^1 \big|F_\mu^{-1}(u) - F_\nu^{-1}(u)\big|\,du .
+\]
+For two empirical samples of equal size $n$ this reduces to the mean absolute difference of the sorted samples, $\Wone = \frac1n\sum_{i=1}^n |x_{(i)} - y_{(i)}|$. We compute the matrices $D^{r}_{de} = \Wone(\text{returns}_d,\text{returns}_e)$ and $D^{v}_{de} = \Wone(\text{vols}_d,\text{vols}_e)$ over all pairs of windows.
+
+\subsection{Self-tuning affinity}
+A single global kernel bandwidth fails when the data have regions of very different density (calm periods are dense; crises are sparse). We use the self-tuning kernel of Zelnik-Manor \& Perona (2005):
+\[
+A_{de} = \exp\!\left(-\frac{D_{de}^2}{\sigma_d\,\sigma_e}\right), \qquad \sigma_d = \text{distance from $d$ to its $K$-th nearest neighbour}, \quad K = \lceil \sqrt{m}\,\rceil,
+\]
+where $m$ is the number of windows. The two channels are combined by a weighted product
+\[
+A = \big(A^{r}\big)^{2\alpha} \circ \big(A^{v}\big)^{2(1-\alpha)},
+\]
+so two days are similar only if both their return and volatility distributions are similar. $\alpha = 0.5$ is the plain product used in the original method; $\alpha$ is tuned in Section~\ref{sec:alpha}.
+
+\subsection{Diffusion map}
+Let $D=\operatorname{diag}(A\mathbf 1)$ and $P = D^{-1}A$, the transition matrix of a random walk on windows. $P$ is similar to the symmetric matrix $S = D^{-1/2} A D^{-1/2}$, so we compute $S = V\Lambda V^\top$ with $1 = \lambda_0 > \lambda_1 \ge \lambda_2 \ge \cdots$ and obtain the right eigenvectors of $P$ as $\phi_i = D^{-1/2} v_i$ (up to normalisation). The diffusion map at time $t$ is
+\[
+\Psi_t(d) = \big(\lambda_1^t\,\phi_1(d),\; \lambda_2^t\,\phi_2(d),\; \lambda_3^t\,\phi_3(d)\big),
+\]
+and Euclidean distance in this embedding approximates the diffusion distance after $t$ steps of the walk. Larger $t$ suppresses eigenvectors with smaller eigenvalues, i.e.\ fast-mixing (noisy) structure, and keeps the slowly mixing structure that corresponds to persistent regimes. We cluster $\Psi_t$ with $k$-means, $k=3$, and order clusters by mean volatility.
+
+On the S\&P data the leading nontrivial eigenvalues of $P$ are $0.9967, 0.9919, 0.9862, 0.9755$; there is no pronounced eigengap, so we fix $k=3$ (calm / normal / turbulent) rather than estimate it.
+
+\subsection{Recency weighting}
+A 60-day window reacts slowly to a regime change because its distribution is a mixture of the old and new regimes for up to 60 days. To shift weight toward recent observations we give the observation of age $a$ (in days, $a=0$ for the most recent) the weight $w_a = 2^{-a/h}$ with half-life $h$, and replace the empirical quantile function by the weighted one, evaluated on a grid of 200 probability levels $u_\ell = (\ell-\tfrac12)/200$. $\Wone$ is then the mean absolute difference of the gridded quantile functions. $h=\infty$ recovers the unweighted method. The same weights are applied to both channels (each volatility value is aged by its last day).
+
+\subsection{Baselines}
+\paragraph{Prakash et al.\ (2021).} (i) Segment the return series with the online change-point model (CPM) of Ross (2015) using the Mood scale statistic, average run length $\mathrm{ARL}_0 = 10{,}000$, startup 30. (ii) Compute $\Wone$ between all segments, form a self-tuning affinity and the normalised Laplacian $L_{\text{sym}} = I - D^{-1/2}AD^{-1/2}$. (iii) Choose $k$ by the eigengap of $L_{\text{sym}}$ and run $k$-means on its $k$ smallest eigenvectors. Every day inherits its segment's label. The R package \texttt{cpm} was unavailable, so we reimplemented the vectorised Mood statistic and simulated its detection thresholds by Monte Carlo (about 4.8--5.0 over the relevant range). On 2008--2020 our implementation finds 21 segments and an eigengap $k=4$, close to the 19 segments and 5 clusters reported in the paper.
+
+\paragraph{$k$-means on summary statistics.} $k$-means ($k=3$) on standardised (a) volatility, skewness and kurtosis of each window, and (b) volatility alone.
+
+%=====================================================================
+\section{Results on the S\&P~500}
+Figure~\ref{fig:sp500} shows the S\&P~500 coloured by the cluster of the window ending each day, for $t = 1, 10, 100$. At $t=1$ the labels are fragmented and the clusters are not ordered cleanly by volatility; as $t$ grows the embedding keeps only persistent structure and three interpretable regimes emerge: calm (1{,}828 windows, mean 5-day volatility 0.61\%), normal (1{,}332 windows, 1.14\%) and turbulent (306 windows, 2.79\%).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\textwidth]{sp500_diffusion_clusters.png}
+  \caption{S\&P~500 close coloured by the diffusion-map cluster of the 60-day window ending that day (unweighted, $\alpha=0.5$), for diffusion times $t=1,10,100$.}
+  \label{fig:sp500}
+\end{figure}
+
+\paragraph{Crisis capture and persistence.} At $t=100$ the turbulent cluster contains 94\% of GFC trading days, 80\% of the August 2011 sell-off and 81\% of the COVID-19 crash. The labelling has 29 regime switches over 14 years, compared with 71 for $k$-means on volatility, skewness and kurtosis, whose labels agree poorly with every other method (ARI 0.02--0.16).
+
+\paragraph{Cluster quality.} Using precomputed $\Wone$ distances, the diffusion clusters have silhouette 0.42--0.52, versus 0.22--0.32 for Prakash et al.\ and about 0.05 for $k$-means on moments. Prakash et al.\ explain more of the variance of $\log|r_s|$ ($\eta^2 = 0.14$--$0.15$ vs.\ about $0.10$), and their labels are more stable under perturbation; this is expected, because their boundaries are placed with the benefit of hindsight (Section~\ref{sec:causal}).
+
+\paragraph{Choosing $t$ out of sample.} We chose $t$ by walk-forward validation with two folds (train 2007--10, validate 2011--12; train 2007--14, validate 2015--17) and held out 2018--2020 as a test set, extending the embedding to unseen days with the Nystr\"om method. Validation preferred $t=500$, with $t=100$ a close second; $t=10$ failed out of sample. On the test period, $t=100$ achieved silhouette 0.488 and explained $\eta^2 = 0.156$ of the variance of forward 20-day realised volatility, against 0.477 and 0.139 for volatility-only $k$-means. With recency weighting ($h=45$) forward-volatility $\eta^2$ rose to 0.168 at the cost of silhouette (0.446), and the COVID regime change was flagged on 10 March 2020 rather than 11 March.
+
+Real data have no ground-truth regimes, so these results are qualitative. For a quantitative comparison we turn to synthetic data.
+
+%=====================================================================
+\section{Synthetic benchmark}
+\subsection{Design}
+Each series has $T = 2000$ days and three regimes that follow a semi-Markov chain with mean durations of 250, 150 and 70 days (calm regimes last longer than turbulent ones). Four experiments vary what distinguishes the regimes:
+\begin{enumerate}
+  \item \textbf{Vol only (Gaussian):} Gaussian returns with daily volatility 0.7\%, 1.25\% and 3.0\%.
+  \item \textbf{Vol only (GARCH + $t$):} unit-variance GARCH(1,1) ($a=0.08$, $b=0.90$) with $t_5$ innovations, scaled by the regime volatility. Volatility clustering within regimes makes this hard.
+  \item \textbf{Shape only:} identical volatility (1.0\%) with Gaussian, Student-$t_3$ and negatively skewed mixture distributions.
+  \item \textbf{Vol + shape:} a calm Gaussian regime (0.7\%), a negatively skewed regime (1.25\%) and a fat-tailed Student-$t_3$ regime (3.0\%).
+\end{enumerate}
+All shapes are standardised to zero mean and unit variance before scaling by the regime volatility. The negatively skewed distribution is a two-component Gaussian mixture: with probability 0.08 a ``crash'' component $\mathcal N(-2.5,\,1.6^2)$, otherwise $\mathcal N(a,\,0.8^2)$ with $a = 0.08\cdot 2.5/0.92$ chosen so the mean is zero.
+Hyperparameters were tuned on 10 series per experiment and all reported numbers are on 25 different held-out series per experiment (100 in total). Differences are tested with paired Wilcoxon signed-rank tests across series.
+
+\subsection{Metrics}
+\begin{itemize}
+  \item \textbf{ARI (all days):} adjusted Rand index between predicted and true labels on every window.
+  \item \textbf{ARI (clean):} ARI restricted to windows ending at least 58 days after the most recent true change, i.e.\ windows that lie entirely inside one regime. This separates \emph{lag} from \emph{misclassification}.
+  \item \textbf{Delay:} after matching clusters to true regimes (Hungarian algorithm), the number of days from a true change until the label first switches to the new regime (capped at 150).
+  \item \textbf{Extra switches:} predicted minus true number of label changes; large positive values indicate noisy labels, negative values indicate merged regimes.
+\end{itemize}
+
+\subsection{Main results}
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Method & ARI (all) & ARI (clean) & Delay (days) & Extra switches \\
+\midrule
+\textbf{Ours}: diffusion, $h=45$, $\alpha=0.8$ & \textbf{0.46} & \textbf{0.70} & 31.3 & 7.1 \\
+Ours: diffusion, $h=45$, $\alpha=0.5$ & 0.44 & 0.68 & \textbf{30.2} & 6.9 \\
+Ours: diffusion, unweighted ($h=\infty$) & 0.41 & 0.67 & 34.5 & 3.5 \\
+Prakash et al., true $k$ & 0.42 & 0.47 & 34.8 & $-3.7$ \\
+Prakash et al., eigengap $k$ & 0.33 & 0.34 & 39.6 & $-4.8$ \\
+$k$-means on vol only & 0.34 & 0.56 & 31.4 & 27.0 \\
+$k$-means on vol, skew, kurtosis & 0.21 & 0.31 & 37.1 & 21.7 \\
+\bottomrule
+\end{tabular}
+\caption{Synthetic benchmark, averaged over 100 held-out series (25 per experiment). The two Prakash rows use hindsight boundaries, as in the original method.}
+\label{tab:main}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{synth_ari.pdf}
+  \caption{ARI over all days by experiment (25 held-out series each).}
+  \label{fig:synth}
+\end{figure}
+
+Table~\ref{tab:main} and Figure~\ref{fig:synth} summarise the results. Our method has the highest overall ARI and a large advantage on clean days (0.70 vs.\ 0.47 for Prakash et al., a 50\% improvement). The advantage depends strongly on the type of regime:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+ & Vol only & Vol (GARCH) & Shape only & Vol + shape \\
+\midrule
+\multicolumn{5}{l}{\emph{ARI, all days}} \\
+Ours ($h=45$, $\alpha=0.8$) & 0.63 & 0.30 & \textbf{0.33} & \textbf{0.60} \\
+Prakash et al.\ (true $k$) & \textbf{0.77} & \textbf{0.37} & 0.18 & 0.34 \\
+\midrule
+\multicolumn{5}{l}{\emph{ARI, clean days}} \\
+Ours ($h=45$, $\alpha=0.8$) & \textbf{1.00} & 0.41 & \textbf{0.47} & \textbf{0.94} \\
+Prakash et al.\ (true $k$) & 0.82 & 0.42 & 0.25 & 0.39 \\
+\bottomrule
+\end{tabular}
+\caption{ARI by experiment. Our advantage on shape-only and mixed regimes is significant (paired Wilcoxon); Prakash et al.\ are significantly better on all-days ARI for the two volatility-only experiments.}
+\label{tab:byexp}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{When regimes differ in shape}, our method wins by a wide margin (0.33 vs.\ 0.18 shape-only; 0.60 vs.\ 0.34 mixed). The Mood statistic tests for a change in \emph{scale}; when only the tails or skewness change it rarely fires, distinct regimes are merged into one segment, and no subsequent clustering can separate them. Comparing full quantile functions detects these changes.
+  \item \textbf{When regimes differ only in volatility}, Prakash et al.\ score higher on all-days ARI. Our clean-day ARI is nevertheless near perfect (1.00 vs.\ 0.82), so our errors are concentrated in the transitions: a 60-day window needs roughly 25--30 days before the new regime dominates it.
+\end{itemize}
+
+%=====================================================================
+\section{Ablations}
+\subsection{Diffusion map versus spectral clustering}
+Keeping the windows, weighting and affinity fixed, we replaced the diffusion embedding by standard Ng--Jordan--Weiss spectral clustering (row-normalised $k$ smallest eigenvectors of $L_{\text{sym}}$).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Embedding & ARI (all) & ARI (clean) & Delay & Extra switches \\
+\midrule
+Diffusion map, $h=45$ & 0.44 & 0.68 & 30.2 & 6.9 \\
+Spectral (NJW), $h=45$ & 0.43 & 0.66 & 30.7 & 9.5 \\
+Diffusion map, $h=\infty$ & 0.41 & 0.67 & 34.5 & 3.5 \\
+Spectral (NJW), $h=\infty$ & 0.40 & 0.66 & 34.7 & 5.5 \\
+\bottomrule
+\end{tabular}
+\caption{Same representation, different embedding ($\alpha = 0.5$).}
+\end{table}
+
+Accuracy differences are 0.01--0.03 and significant in only one of eight experiment-by-setting comparisons. The consistent effect is \emph{smoother labels}: 25--40\% fewer extra switches in every experiment, because the $\lambda_i^t$ factors down-weight fast-mixing eigenvectors. The diffusion step therefore improves label persistence, not accuracy.
+
+\subsection{Rolling windows versus change-point segments}
+Holding the Prakash et al.\ clustering step fixed (true $k$), we crossed the unit of analysis (CPM segments vs.\ rolling windows) with the features (returns only vs.\ returns and volatility):
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Unit, features & ARI (all) & ARI (clean) & Delay & Extra switches \\
+\midrule
+Segments, returns (= Prakash et al.) & 0.42 & 0.47 & 34.8 & $-3.7$ \\
+Segments, returns + vol & 0.42 & 0.48 & 34.0 & $-3.7$ \\
+Windows, returns & 0.40 & 0.67 & 31.0 & 20.1 \\
+Windows, returns + vol & 0.40 & 0.66 & 33.9 & 3.3 \\
+\bottomrule
+\end{tabular}
+\caption{$2\times2$ ablation with the clustering step held fixed.}
+\end{table}
+
+Windows are responsible for the large gain on clean days (0.67 vs.\ 0.47) and on mixed regimes (0.53 vs.\ 0.34, $p<0.001$), and for the loss on volatility-only regimes (0.54 vs.\ 0.77). The volatility channel adds little accuracy but removes most of the label noise of windows (20.1 $\to$ 3.3 extra switches).
+
+\subsection{Recency weighting}
+We tuned the half-life by random search over 16 log-uniform values in $[2,120]$ plus $h=\infty$, maximising mean all-days ARI subject to guardrails on clean-day ARI ($\ge$ baseline $-0.03$) and extra switches ($\le$ baseline $+3$). $h\approx 28$ scored best but failed the switch guardrail; $h = 45.1$ was selected. On the test series it raised ARI from 0.41 to 0.44 and cut the delay from 34.5 to 30.2 days (12\%), at the cost of 3.4 more extra switches.
+
+\subsection{Channel weight $\alpha$}\label{sec:alpha}
+Tuning $\alpha\in\{0,0.1,\dots,1\}$ with the same protocol selected $\alpha=0.8$, i.e.\ the returns channel weighted four times as heavily as the volatility channel. On the test series this improved all-days ARI from 0.440 to 0.462 ($p<0.001$) and clean ARI from 0.676 to 0.703 ($p<0.001$), with the largest gains on GARCH ($+0.03$, $p=0.001$) and shape-only regimes ($+0.04$, $p=0.05$). The returns distribution already encodes volatility through its spread, so equal weighting double-counts volatility and drowns out shape. Removing the volatility channel entirely ($\alpha=1$) roughly doubled the extra switches, so it remains useful as a stabiliser.
+
+\subsection{Adaptive windows (negative result)}
+To reduce lag we ran the CPM detector causally and down-weighted days before the most recently detected change point by a factor $\rho$ (soft or hard cut), with a minimum post-change window length. The best configuration ($\mathrm{ARL}_0=1000$, minimum 10 days, $\rho=0.2$) improved all-days ARI by only $0.003$ ($p=0.03$) and delay by 1.6 days, while slightly reducing clean ARI. The detector fires about as late as the windows already react (often 25--60 days after a change, with a 30-day blackout after each detection), so it rarely arrives in time to help. We do not adopt it.
+
+%=====================================================================
+\section{Causal versus hindsight labelling}\label{sec:causal}
+Prakash et al.\ place each change point at its \emph{estimated location}, which precedes the time at which it is detected, and every day in the segment receives the segment's label. Days between the true change and its detection are therefore relabelled using future data. Our rolling windows are causal by construction. To compare like with like we also evaluated a causal version of the baseline, in which each day receives the label of the segment that was current \emph{as of that day}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+ & Vol only & Vol (GARCH) & Shape only & Vol + shape & Overall \\
+\midrule
+Ours ($h=45$, $\alpha=0.8$) & \textbf{0.63} & \textbf{0.30} & \textbf{0.33} & \textbf{0.60} & \textbf{0.46} \\
+Prakash et al., causal & 0.31 & 0.23 & 0.04 & 0.15 & 0.18 \\
+Prakash et al., hindsight & 0.77 & 0.37 & 0.18 & 0.34 & 0.42 \\
+\bottomrule
+\end{tabular}
+\caption{All-days ARI with causal and hindsight boundaries for the baseline. Mean delay: ours 31 days, causal baseline 58 days, hindsight baseline 35 days.}
+\label{tab:causal}
+\end{table}
+
+Without hindsight the baseline's ARI falls from 0.42 to 0.18 and its delay rises from 35 to 58 days; on volatility-only regimes its delay rises from 12 to 51 days. Under causal labelling our method is better in every experiment (for the adaptive-window variant, which is within 0.003 of the main method, paired Wilcoxon $p<0.05$ in all four experiments and better in all 25 volatility-only series). The baseline's advantage on volatility regimes is thus an advantage in \emph{retrospective dating}, not in real-time detection.
+
+In both methods the clustering step itself is fitted on the full sample; only the windows and boundaries are causal. A fully online version would fit on history and extend to new days with the Nystr\"om method, as in our S\&P out-of-sample test.
+
+%=====================================================================
+\section{Discussion}
+\paragraph{When to use which method.} Our method is preferable when (i) regimes differ in distributional shape, as crisis regimes typically do through negative skew and heavy tails; (ii) labels are needed in real time; and (iii) the goal is to identify the current regime reliably rather than to date its start. Change-point segmentation is preferable for after-the-fact dating of regimes that differ mainly in volatility.
+
+\paragraph{What drives performance.} The ablations attribute the gains mostly to the representation: rolling windows compared through full return distributions with $\Wone$, a volatility channel that stabilises labels, and modest gains from recency weighting and channel weighting. The diffusion embedding contributes smoother, more persistent labels rather than higher accuracy.
+
+\paragraph{Limitations.}
+\begin{itemize}
+  \item The number of regimes is fixed at $k=3$; the eigenvalues of $P$ show no clear gap, and we have no automatic selection rule. Both methods were given the true $k$ in the synthetic benchmark.
+  \item The 60-day window imposes a lag of roughly 25--30 days after a regime change.
+  \item The synthetic regimes are our design; real-data evidence is qualitative (crisis coverage, persistence, silhouette, forward-volatility $\eta^2$).
+  \item Only one asset is used; cross-asset information (e.g.\ VIX, stock--bond correlation) is not exploited.
+\end{itemize}
+
+\paragraph{Future work.} Temporal smoothing of labels (minimum duration or an HMM over cluster labels), which would allow a shorter half-life; volatility-standardised returns so the returns channel measures shape only; multi-scale windows; tail-weighted transport distances; a shape-sensitive change-point statistic; and multi-asset features.
+
+%=====================================================================
+\section*{References}
+\small
+\begin{itemize}\setlength\itemsep{2pt}
+  \item[] Coifman, R.\ R., \& Lafon, S.\ (2006). Diffusion maps. \emph{Applied and Computational Harmonic Analysis}, 21(1), 5--30.
+  \item[] Hubert, L., \& Arabie, P.\ (1985). Comparing partitions. \emph{Journal of Classification}, 2(1), 193--218.
+  \item[] Ng, A.\ Y., Jordan, M.\ I., \& Weiss, Y.\ (2002). On spectral clustering: analysis and an algorithm. \emph{NeurIPS 14}.
+  \item[] Prakash, A., James, N., Menzies, M., \& Francis, G.\ (2021). Structural clustering of volatility regimes for dynamic trading strategies. \emph{Applied Mathematical Finance}, 28(3), 236--274. doi:10.1080/1350486X.2021.2007146. arXiv:2004.09963.
+  \item[] Ross, G.\ J.\ (2015). Parametric and nonparametric sequential change detection in R: the cpm package. \emph{Journal of Statistical Software}, 66(3).
+  \item[] Zelnik-Manor, L., \& Perona, P.\ (2005). Self-tuning spectral clustering. \emph{NeurIPS 17}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,23 @@
+{
+  "k=3": {
+    "n": 30,
+    "ARI all": 0.2754,
+    "ARI clean": 0.3439,
+    "delay (days)": 30.5202,
+    "extra switches": 33.575
+  },
+  "eigengap": {
+    "n": 30,
+    "ARI all": 0.0955,
+    "ARI clean": 0.1179,
+    "delay (days)": 57.4215,
+    "extra switches": 5.025
+  },
+  "k=3, extended n": {
+    "n": 45,
+    "ARI all": 0.2851,
+    "ARI clean": 0.4058,
+    "delay (days)": 36.0298,
+    "extra switches": 24.375
+  }
+}
