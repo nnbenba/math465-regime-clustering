@@ -1,0 +1,138 @@
+ran in 243s
+
+===== OUT OF SAMPLE, 100 series =====
+                                     ARI all  ARI clean  delay (days)  extra switches
+method                                                                              
+Ours, t = 100                         0.379      0.594        32.830          14.060
+Ours, t = 500                         0.380      0.594        32.358          15.710
+Prakash et al. (k = 3)                0.291      0.368        31.362          27.890
+Prakash et al. (eigengap k)           0.109      0.136        53.043           5.180
+k-means, volatility                   0.311      0.510        34.704          17.660
+k-means, vol + skew + kurtosis        0.188      0.296        38.813          18.060
+Prakash et al. (k = 3, extended n)    0.293      0.426        36.222          17.780
+
+===== ARI all by experiment =====
+ experiment                          1 Vol only, Gaussian  2 Vol, GARCH + t(5)  3 Shape only (same vol)  4 Mixed vol + shape
+method                                                                                                                     
+Ours, t = 100                                      0.504                0.287                    0.203                0.522
+Ours, t = 500                                      0.520                0.281                    0.228                0.489
+Prakash et al. (k = 3)                             0.475                0.259                    0.099                0.329
+Prakash et al. (eigengap k)                        0.133                0.105                    0.075                0.125
+k-means, volatility                                0.454                0.252                    0.127                0.412
+k-means, vol + skew + kurtosis                     0.138                0.142                    0.107                0.364
+Prakash et al. (k = 3, extended n)                 0.443                0.269                    0.124                0.338
+
+===== same, only series with all 3 regimes in training (61) =====
+                                     ARI all  ARI clean  delay (days)  extra switches
+method                                                                              
+Ours, t = 100                         0.403      0.633        31.711          11.590
+Ours, t = 500                         0.397      0.624        29.733          13.770
+Prakash et al. (k = 3)                0.338      0.420        25.322          26.443
+Prakash et al. (eigengap k)           0.121      0.140        49.936           6.820
+k-means, volatility                   0.330      0.540        31.573          14.836
+k-means, vol + skew + kurtosis        0.155      0.239        37.470          15.787
+Prakash et al. (k = 3, extended n)    0.343      0.492        30.007          16.525
+
+===== FULL-SAMPLE reference =====
+                                    ARI all (test days)  ARI clean (test days)  ARI all (all days)  ARI clean (all days)
+method                                                                                                                 
+Ours, t = 100                                    0.456                  0.714               0.462                 0.703
+Ours, t = 500                                    0.448                  0.701               0.450                 0.688
+Prakash et al. (k = 3, hindsight)                0.410                  0.456               0.415                 0.469
+k-means, volatility                              0.342                  0.565               0.345                 0.558
+k-means, vol + skew + kurtosis                   0.213                  0.332               0.209                 0.307
+
+===== full-sample ARI on test days by experiment =====
+ experiment                         1 Vol only, Gaussian  2 Vol, GARCH + t(5)  3 Shape only (same vol)  4 Mixed vol + shape
+method                                                                                                                    
+Ours, t = 100                                     0.605                0.305                    0.328                0.585
+Ours, t = 500                                     0.610                0.302                    0.307                0.573
+Prakash et al. (k = 3, hindsight)                 0.753                0.364                    0.190                0.333
+k-means, volatility                               0.505                0.289                    0.135                0.441
+k-means, vol + skew + kurtosis                    0.196                0.158                    0.166                0.331
+
+===== flagged series =====
+              experiment  seed  train regimes  test regimes train days per regime test days per regime  min train days in a regime  Prakash train segments  Prakash eigengap k                            flag
+   1 Vol only, Gaussian     1              3             3            303/661/36           463/443/94                          36                       6                   3 a regime has < 60 training days
+   1 Vol only, Gaussian     2              3             2           192/533/275            658/342/0                         192                       6                   2             test lacks a regime
+   1 Vol only, Gaussian     3              3             2            490/432/78            671/329/0                          78                       6                   2             test lacks a regime
+   1 Vol only, Gaussian     4              3             2            585/364/51            639/361/0                          51                       6                   2             test lacks a regime
+   1 Vol only, Gaussian     6              2             3             0/838/162          163/613/224                           0                       6                   2         training lacks a regime
+   1 Vol only, Gaussian     7              2             3             417/583/0           563/364/73                           0                       5                   1         training lacks a regime
+   1 Vol only, Gaussian     8              2             3             596/404/0          549/303/148                           0                       4                   1         training lacks a regime
+   1 Vol only, Gaussian     9              2             3             566/434/0          134/753/113                           0                       4                   2         training lacks a regime
+   1 Vol only, Gaussian    13              2             2             679/321/0            662/338/0                           0                       3                   1         training lacks a regime
+   1 Vol only, Gaussian    14              2             2             471/529/0             0/916/84                           0                       5                   1         training lacks a regime
+   1 Vol only, Gaussian    16              2             2             0/743/257            559/441/0                           0                       6                   2         training lacks a regime
+   1 Vol only, Gaussian    17              3             2            462/481/57            828/172/0                          57                       7                   3             test lacks a regime
+   1 Vol only, Gaussian    19              3             2            598/305/97            350/650/0                          97                       5                   2             test lacks a regime
+   1 Vol only, Gaussian    20              2             3             699/301/0           467/449/84                           0                       3                   1         training lacks a regime
+   1 Vol only, Gaussian    21              2             2             581/419/0            653/347/0                           0                       3                   1         training lacks a regime
+   1 Vol only, Gaussian    22              2             2             855/145/0            600/400/0                           0                       5                   1         training lacks a regime
+   1 Vol only, Gaussian    23              3             3            414/556/30          358/520/122                          30                       5                   2 a regime has < 60 training days
+   1 Vol only, Gaussian    24              2             2             784/216/0            679/321/0                           0                       4                   2         training lacks a regime
+    2 Vol, GARCH + t(5)  1000              3             3            669/279/52           537/399/64                          52                       5                   2 a regime has < 60 training days
+    2 Vol, GARCH + t(5)  1001              3             2           229/474/297            559/441/0                         229                       8                   2             test lacks a regime
+    2 Vol, GARCH + t(5)  1003              3             2            478/430/92            715/285/0                          92                       5                   2             test lacks a regime
+    2 Vol, GARCH + t(5)  1008              3             3            229/712/59           393/572/35                          59                       7                   3 a regime has < 60 training days
+    2 Vol, GARCH + t(5)  1010              2             3             797/203/0           652/318/30                           0                       4                   2         training lacks a regime
+    2 Vol, GARCH + t(5)  1011              3             2           601/249/150            616/384/0                         150                       7                   3             test lacks a regime
+    2 Vol, GARCH + t(5)  1012              2             2             471/529/0            598/402/0                           0                       3                   1         training lacks a regime
+    2 Vol, GARCH + t(5)  1014              2             3             729/271/0           260/671/69                           0                       7                   3         training lacks a regime
+    2 Vol, GARCH + t(5)  1015              3             2           278/565/157            512/488/0                         157                       9                   2             test lacks a regime
+    2 Vol, GARCH + t(5)  1016              2             2             700/300/0            721/279/0                           0                       5                   1         training lacks a regime
+    2 Vol, GARCH + t(5)  1017              2             3             562/438/0           465/470/65                           0                       5                   1         training lacks a regime
+    2 Vol, GARCH + t(5)  1018              2             3             525/475/0           455/501/44                           0                       3                   1         training lacks a regime
+    2 Vol, GARCH + t(5)  1020              3             2            619/330/51            434/566/0                          51                       4                   2             test lacks a regime
+    2 Vol, GARCH + t(5)  1022              2             2             483/517/0            608/392/0                           0                       5                   1         training lacks a regime
+    2 Vol, GARCH + t(5)  1024              2             3             498/502/0           530/437/33                           0                       3                   1         training lacks a regime
+3 Shape only (same vol)  2001              2             2             561/439/0            868/132/0                           0                       3                   1         training lacks a regime
+3 Shape only (same vol)  2003              2             3             726/274/0          205/585/210                           0                       1                   1         training lacks a regime
+3 Shape only (same vol)  2004              3             2           301/495/204            416/584/0                         204                       1                   1             test lacks a regime
+3 Shape only (same vol)  2005              2             3             509/491/0           483/467/50                           0                       3                   1         training lacks a regime
+3 Shape only (same vol)  2006              3             2           555/323/122            588/412/0                         122                       1                   1             test lacks a regime
+3 Shape only (same vol)  2008              2             3             665/335/0          465/394/141                           0                       1                   1         training lacks a regime
+3 Shape only (same vol)  2009              2             3             533/467/0          440/390/170                           0                       1                   1         training lacks a regime
+3 Shape only (same vol)  2010              3             2           178/649/173            764/236/0                         173                       2                   2             test lacks a regime
+3 Shape only (same vol)  2012              3             2            365/543/92            791/209/0                          92                       2                   2             test lacks a regime
+3 Shape only (same vol)  2013              2             3             594/406/0           480/466/54                           0                       2                   2         training lacks a regime
+3 Shape only (same vol)  2014              3             2            314/628/58            374/626/0                          58                       2                   2             test lacks a regime
+3 Shape only (same vol)  2017              3             2            607/358/35            828/172/0                          35                       2                   2             test lacks a regime
+3 Shape only (same vol)  2018              2             3             628/372/0           618/324/58                           0                       1                   1         training lacks a regime
+3 Shape only (same vol)  2019              2             3             801/199/0          380/507/113                           0                       1                   1         training lacks a regime
+3 Shape only (same vol)  2020              2             2             553/447/0            730/270/0                           0                       3                   1         training lacks a regime
+3 Shape only (same vol)  2021              3             2           428/472/100            703/297/0                         100                       1                   1             test lacks a regime
+3 Shape only (same vol)  2022              3             2           164/693/143            696/304/0                         143                       2                   2             test lacks a regime
+3 Shape only (same vol)  2023              2             3             700/300/0          198/590/212                           0                       1                   1         training lacks a regime
+3 Shape only (same vol)  2024              2             3             0/749/251          274/588/138                           0                       1                   1         training lacks a regime
+    4 Mixed vol + shape  3000              3             3            474/478/48           413/506/81                          48                       3                   1 a regime has < 60 training days
+    4 Mixed vol + shape  3001              2             3             755/245/0          579/289/132                           0                       1                   1         training lacks a regime
+    4 Mixed vol + shape  3002              2             3             714/286/0          394/423/183                           0                       1                   1         training lacks a regime
+    4 Mixed vol + shape  3003              2             2             688/312/0            526/474/0                           0                       1                   1         training lacks a regime
+    4 Mixed vol + shape  3005              2             2             684/316/0            589/411/0                           0                       2                   2         training lacks a regime
+    4 Mixed vol + shape  3006              3             2           472/401/127            607/393/0                         127                       4                   2             test lacks a regime
+    4 Mixed vol + shape  3007              2             2             589/411/0            438/562/0                           0                       1                   1         training lacks a regime
+    4 Mixed vol + shape  3009              2             3             516/484/0          340/556/104                           0                       1                   1         training lacks a regime
+    4 Mixed vol + shape  3014              3             2            445/524/31            660/340/0                          31                       2                   2             test lacks a regime
+    4 Mixed vol + shape  3016              3             3            590/382/28           345/579/76                          28                       3                   1 a regime has < 60 training days
+    4 Mixed vol + shape  3017              3             3            483/476/41          416/412/172                          41                       3                   1 a regime has < 60 training days
+    4 Mixed vol + shape  3018              3             2            548/365/87            482/518/0                          87                       4                   2             test lacks a regime
+    4 Mixed vol + shape  3019              2             3             515/485/0           513/424/63                           0                       2                   2         training lacks a regime
+    4 Mixed vol + shape  3020              2             3             571/429/0          380/495/125                           0                       2                   2         training lacks a regime
+    4 Mixed vol + shape  3023              2             3             580/420/0           367/573/60                           0                       2                   2         training lacks a regime
+    4 Mixed vol + shape  3024              3             2            579/362/59            522/478/0                          59                       3                   1             test lacks a regime
+
+training regimes: {3: 61, 2: 39} | test regimes: {3: 64, 2: 36}
+Prakash training segments (median, min, max): 4.0 1 9
+Prakash eigengap k: {1: 50, 2: 42, 3: 8}
+
+===== Wilcoxon, ours t=100, all 100 series =====
+                                   mean difference (ours - other)                                             p                                      
+metric                                                    ARI all ARI clean delay (days) extra switches ARI all ARI clean delay (days) extra switches
+vs                                                                                                                                                   
+Ours, t = 500                                              -0.000     0.000        0.473         -1.650   0.508     0.743        0.729          0.298
+Prakash et al. (eigengap k)                                 0.270     0.459      -20.213          8.880   0.000     0.000        0.000          0.000
+Prakash et al. (k = 3)                                      0.088     0.226        1.468        -13.830   0.000     0.000        0.074          0.000
+Prakash et al. (k = 3, extended n)                          0.086     0.168       -3.392         -3.720   0.000     0.000        0.505          0.059
+k-means, vol + skew + kurtosis                              0.191     0.298       -5.982         -4.000   0.000     0.000        0.003          0.017
+k-means, volatility                                         0.068     0.084       -1.874         -3.600   0.000     0.002        0.012          0.055

@@ -1,0 +1,241 @@
+ours,vs,scope,metric,mean difference (ours - other),p,n
+"Ours, t = 100","Ours, t = 500",All 100,ARI all,-0.00041493353363944885,0.5079953501150993,100
+"Ours, t = 100","Ours, t = 500",All 100,ARI clean,0.0002703273428331471,0.7432922987926105,100
+"Ours, t = 100","Ours, t = 500",All 100,delay (days),0.47268650793650735,0.7287457963908693,100
+"Ours, t = 100","Ours, t = 500",All 100,extra switches,-1.65,0.29818927273998874,100
+"Ours, t = 100","Ours, t = 500","1 Vol only, Gaussian",ARI all,-0.015724113272418412,0.11376991088260596,25
+"Ours, t = 100","Ours, t = 500","1 Vol only, Gaussian",ARI clean,-0.030718684727823797,0.3328797545683888,25
+"Ours, t = 100","Ours, t = 500","1 Vol only, Gaussian",delay (days),-0.11476190476190495,0.8752911852109797,25
+"Ours, t = 100","Ours, t = 500","1 Vol only, Gaussian",extra switches,3.0,0.1275933701914967,25
+"Ours, t = 100","Ours, t = 500","2 Vol, GARCH + t(5)",ARI all,0.006451616441287538,0.5782062411308289,25
+"Ours, t = 100","Ours, t = 500","2 Vol, GARCH + t(5)",ARI clean,0.009061440892697186,0.7970684943591221,25
+"Ours, t = 100","Ours, t = 500","2 Vol, GARCH + t(5)",delay (days),3.0023492063492068,0.5633423630007264,25
+"Ours, t = 100","Ours, t = 500","2 Vol, GARCH + t(5)",extra switches,-1.84,0.2993185621285327,25
+"Ours, t = 100","Ours, t = 500",3 Shape only (same vol),ARI all,-0.025320418183053656,0.3155263919366913,25
+"Ours, t = 100","Ours, t = 500",3 Shape only (same vol),ARI clean,-0.027688584321961952,0.3944257624523617,25
+"Ours, t = 100","Ours, t = 500",3 Shape only (same vol),delay (days),1.2454761904761902,1.0,25
+"Ours, t = 100","Ours, t = 500",3 Shape only (same vol),extra switches,-5.84,0.23008647604660615,25
+"Ours, t = 100","Ours, t = 500",4 Mixed vol + shape,ARI all,0.03293318087962674,0.7379536388336091,25
+"Ours, t = 100","Ours, t = 500",4 Mixed vol + shape,ARI clean,0.05042713752842115,0.9404809859004396,25
+"Ours, t = 100","Ours, t = 500",4 Mixed vol + shape,delay (days),-2.2423174603174605,0.02304597104202077,25
+"Ours, t = 100","Ours, t = 500",4 Mixed vol + shape,extra switches,-1.92,0.30792498827682036,25
+"Ours, t = 100",Prakash et al. (k = 3),All 100,ARI all,0.08849845673167119,0.0004578936630650431,100
+"Ours, t = 100",Prakash et al. (k = 3),All 100,ARI clean,0.22617180075335594,1.0433940222129584e-10,100
+"Ours, t = 100",Prakash et al. (k = 3),All 100,delay (days),1.4680317460317454,0.0744953210480197,100
+"Ours, t = 100",Prakash et al. (k = 3),All 100,extra switches,-13.83,2.22293306996364e-05,100
+"Ours, t = 100",Prakash et al. (k = 3),"1 Vol only, Gaussian",ARI all,0.028661332062151462,0.7711594104766846,25
+"Ours, t = 100",Prakash et al. (k = 3),"1 Vol only, Gaussian",ARI clean,0.1805792174294341,5.3882598876953125e-05,25
+"Ours, t = 100",Prakash et al. (k = 3),"1 Vol only, Gaussian",delay (days),6.341571428571427,0.0005554248054549448,25
+"Ours, t = 100",Prakash et al. (k = 3),"1 Vol only, Gaussian",extra switches,-20.76,0.0001640053379993755,25
+"Ours, t = 100",Prakash et al. (k = 3),"2 Vol, GARCH + t(5)",ARI all,0.027705015322733683,0.04512268304824829,25
+"Ours, t = 100",Prakash et al. (k = 3),"2 Vol, GARCH + t(5)",ARI clean,0.07705199492735298,0.0027848482131958008,25
+"Ours, t = 100",Prakash et al. (k = 3),"2 Vol, GARCH + t(5)",delay (days),12.823333333333334,0.0015169116773216492,25
+"Ours, t = 100",Prakash et al. (k = 3),"2 Vol, GARCH + t(5)",extra switches,-20.56,5.1168769046506173e-05,25
+"Ours, t = 100",Prakash et al. (k = 3),3 Shape only (same vol),ARI all,0.10406904636127745,0.034490871763967416,25
+"Ours, t = 100",Prakash et al. (k = 3),3 Shape only (same vol),ARI clean,0.22802516890431263,0.008574434611105323,25
+"Ours, t = 100",Prakash et al. (k = 3),3 Shape only (same vol),delay (days),-8.469380952380954,0.1887500729032935,25
+"Ours, t = 100",Prakash et al. (k = 3),3 Shape only (same vol),extra switches,-3.04,0.7750299374868074,25
+"Ours, t = 100",Prakash et al. (k = 3),4 Mixed vol + shape,ARI all,0.19355843318052218,0.002025127410888672,25
+"Ours, t = 100",Prakash et al. (k = 3),4 Mixed vol + shape,ARI clean,0.41903082175232415,8.165836334228516e-06,25
+"Ours, t = 100",Prakash et al. (k = 3),4 Mixed vol + shape,delay (days),-4.823396825396827,0.7103183482536846,25
+"Ours, t = 100",Prakash et al. (k = 3),4 Mixed vol + shape,extra switches,-10.96,0.0825418437856648,25
+"Ours, t = 100",Prakash et al. (eigengap k),All 100,ARI all,0.26971088810916494,1.3530083684243124e-12,100
+"Ours, t = 100",Prakash et al. (eigengap k),All 100,ARI clean,0.45866458660045306,1.882703094663008e-14,100
+"Ours, t = 100",Prakash et al. (eigengap k),All 100,delay (days),-20.21277777777778,5.205587267282362e-08,100
+"Ours, t = 100",Prakash et al. (eigengap k),All 100,extra switches,8.88,5.487814565185858e-06,100
+"Ours, t = 100",Prakash et al. (eigengap k),"1 Vol only, Gaussian",ARI all,0.3707627574564574,4.5418739318847656e-05,25
+"Ours, t = 100",Prakash et al. (eigengap k),"1 Vol only, Gaussian",ARI clean,0.6526706484152304,4.374281125450573e-05,25
+"Ours, t = 100",Prakash et al. (eigengap k),"1 Vol only, Gaussian",delay (days),-22.01471428571429,0.0012441018538420616,25
+"Ours, t = 100",Prakash et al. (eigengap k),"1 Vol only, Gaussian",extra switches,7.88,0.002926366481169392,25
+"Ours, t = 100",Prakash et al. (eigengap k),"2 Vol, GARCH + t(5)",ARI all,0.1821217434990738,3.814697265625e-05,25
+"Ours, t = 100",Prakash et al. (eigengap k),"2 Vol, GARCH + t(5)",ARI clean,0.2559671564199684,5.3882598876953125e-05,25
+"Ours, t = 100",Prakash et al. (eigengap k),"2 Vol, GARCH + t(5)",delay (days),-18.14047619047619,0.01597297191619873,25
+"Ours, t = 100",Prakash et al. (eigengap k),"2 Vol, GARCH + t(5)",extra switches,7.56,0.01376997136630141,25
+"Ours, t = 100",Prakash et al. (eigengap k),3 Shape only (same vol),ARI all,0.12848440169485792,0.016395071849192262,25
+"Ours, t = 100",Prakash et al. (eigengap k),3 Shape only (same vol),ARI clean,0.25774511315041304,0.00296417816717309,25
+"Ours, t = 100",Prakash et al. (eigengap k),3 Shape only (same vol),delay (days),-12.03004761904762,0.10959858339911595,25
+"Ours, t = 100",Prakash et al. (eigengap k),3 Shape only (same vol),extra switches,8.72,0.2650103042246782,25
+"Ours, t = 100",Prakash et al. (eigengap k),4 Mixed vol + shape,ARI all,0.3974746497862705,3.2782554626464844e-06,25
+"Ours, t = 100",Prakash et al. (eigengap k),4 Mixed vol + shape,ARI clean,0.6682754284162006,2.5410518865803224e-05,25
+"Ours, t = 100",Prakash et al. (eigengap k),4 Mixed vol + shape,delay (days),-28.665873015873018,0.0003182171803150673,25
+"Ours, t = 100",Prakash et al. (eigengap k),4 Mixed vol + shape,extra switches,11.36,0.004143653654076381,25
+"Ours, t = 100","k-means, volatility",All 100,ARI all,0.06769997045911545,2.493510419546351e-05,100
+"Ours, t = 100","k-means, volatility",All 100,ARI clean,0.08369971162920205,0.0021036349274335922,100
+"Ours, t = 100","k-means, volatility",All 100,delay (days),-1.873650793650794,0.011694227627012412,100
+"Ours, t = 100","k-means, volatility",All 100,extra switches,-3.6,0.05477526328131958,100
+"Ours, t = 100","k-means, volatility","1 Vol only, Gaussian",ARI all,0.04968089445739119,0.0012963414192199707,25
+"Ours, t = 100","k-means, volatility","1 Vol only, Gaussian",ARI clean,0.005592475414485183,0.1589900610113243,25
+"Ours, t = 100","k-means, volatility","1 Vol only, Gaussian",delay (days),-5.145666666666667,4.005271990749781e-05,25
+"Ours, t = 100","k-means, volatility","1 Vol only, Gaussian",extra switches,1.16,0.5358340319624855,25
+"Ours, t = 100","k-means, volatility","2 Vol, GARCH + t(5)",ARI all,0.03484769352010752,0.0709836483001709,25
+"Ours, t = 100","k-means, volatility","2 Vol, GARCH + t(5)",ARI clean,0.033299329150268765,0.457846462726593,25
+"Ours, t = 100","k-means, volatility","2 Vol, GARCH + t(5)",delay (days),1.8429523809523802,0.5921531012617595,25
+"Ours, t = 100","k-means, volatility","2 Vol, GARCH + t(5)",extra switches,2.68,0.10303524798910106,25
+"Ours, t = 100","k-means, volatility",3 Shape only (same vol),ARI all,0.07627508676348825,0.10139739513397217,25
+"Ours, t = 100","k-means, volatility",3 Shape only (same vol),ARI clean,0.13771211358804988,0.07547956705093384,25
+"Ours, t = 100","k-means, volatility",3 Shape only (same vol),delay (days),0.7741904761904763,0.8864030063670636,25
+"Ours, t = 100","k-means, volatility",3 Shape only (same vol),extra switches,-18.84,0.00041752504336758174,25
+"Ours, t = 100","k-means, volatility",4 Mixed vol + shape,ARI all,0.10999620709547482,0.002025127410888672,25
+"Ours, t = 100","k-means, volatility",4 Mixed vol + shape,ARI clean,0.15819492836400437,0.007370948791503906,25
+"Ours, t = 100","k-means, volatility",4 Mixed vol + shape,delay (days),-4.9660793650793655,0.0041751861572265625,25
+"Ours, t = 100","k-means, volatility",4 Mixed vol + shape,extra switches,0.6,0.7723567738025249,25
+"Ours, t = 100","k-means, vol + skew + kurtosis",All 100,ARI all,0.1914204625363062,1.8360222062917976e-12,100
+"Ours, t = 100","k-means, vol + skew + kurtosis",All 100,ARI clean,0.29823332983341405,2.9044503892876184e-11,100
+"Ours, t = 100","k-means, vol + skew + kurtosis",All 100,delay (days),-5.982182539682539,0.003284131718836297,100
+"Ours, t = 100","k-means, vol + skew + kurtosis",All 100,extra switches,-4.0,0.016876742226657415,100
+"Ours, t = 100","k-means, vol + skew + kurtosis","1 Vol only, Gaussian",ARI all,0.3656111756573716,4.172325134277344e-06,25
+"Ours, t = 100","k-means, vol + skew + kurtosis","1 Vol only, Gaussian",ARI clean,0.6151417705708144,1.1324882507324219e-06,25
+"Ours, t = 100","k-means, vol + skew + kurtosis","1 Vol only, Gaussian",delay (days),-6.38695238095238,0.3615326171890033,25
+"Ours, t = 100","k-means, vol + skew + kurtosis","1 Vol only, Gaussian",extra switches,-16.2,0.00014770000618340555,25
+"Ours, t = 100","k-means, vol + skew + kurtosis","2 Vol, GARCH + t(5)",ARI all,0.14548569011096033,1.0073184967041016e-05,25
+"Ours, t = 100","k-means, vol + skew + kurtosis","2 Vol, GARCH + t(5)",ARI clean,0.19515467102139422,0.0014527440071105957,25
+"Ours, t = 100","k-means, vol + skew + kurtosis","2 Vol, GARCH + t(5)",delay (days),1.4987301587301585,0.5629098716634638,25
+"Ours, t = 100","k-means, vol + skew + kurtosis","2 Vol, GARCH + t(5)",extra switches,-3.16,0.29378951582152635,25
+"Ours, t = 100","k-means, vol + skew + kurtosis",3 Shape only (same vol),ARI all,0.09599811546075035,0.010623171407326245,25
+"Ours, t = 100","k-means, vol + skew + kurtosis",3 Shape only (same vol),ARI clean,0.14675465797015644,0.011866558561848112,25
+"Ours, t = 100","k-means, vol + skew + kurtosis",3 Shape only (same vol),delay (days),-11.561619047619049,0.020270982277482662,25
+"Ours, t = 100","k-means, vol + skew + kurtosis",3 Shape only (same vol),extra switches,6.92,0.057958639987691414,25
+"Ours, t = 100","k-means, vol + skew + kurtosis",4 Mixed vol + shape,ARI all,0.15858686891614274,0.00021690130233764648,25
+"Ours, t = 100","k-means, vol + skew + kurtosis",4 Mixed vol + shape,ARI clean,0.23588221977129098,0.0012963414192199707,25
+"Ours, t = 100","k-means, vol + skew + kurtosis",4 Mixed vol + shape,delay (days),-7.478888888888889,0.03180783987045288,25
+"Ours, t = 100","k-means, vol + skew + kurtosis",4 Mixed vol + shape,extra switches,-3.56,0.1527919311592224,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",All 100,ARI all,0.08571309450688368,0.0003909267506730191,100
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",All 100,ARI clean,0.16843534067960458,1.5605726663008846e-06,100
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",All 100,delay (days),-3.3919325396825406,0.5052292704060009,100
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",All 100,extra switches,-3.72,0.058937851969477484,100
+"Ours, t = 100","Prakash et al. (k = 3, extended n)","1 Vol only, Gaussian",ARI all,0.06094744515406675,0.09031611680984497,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)","1 Vol only, Gaussian",ARI clean,0.1196202484866586,0.0039052650736518353,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)","1 Vol only, Gaussian",delay (days),-1.1129047619047618,0.266880893442899,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)","1 Vol only, Gaussian",extra switches,-10.48,0.001779631656407979,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)","2 Vol, GARCH + t(5)",ARI all,0.018125902038673855,0.13364005088806152,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)","2 Vol, GARCH + t(5)",ARI clean,0.03440340381967591,0.05157625675201416,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)","2 Vol, GARCH + t(5)",delay (days),8.232857142857144,0.026390272870894068,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)","2 Vol, GARCH + t(5)",extra switches,-8.12,0.004909416207094905,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",3 Shape only (same vol),ARI all,0.0794269666811452,0.10959858339911595,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",3 Shape only (same vol),ARI clean,0.18400681526598223,0.027806895026997194,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",3 Shape only (same vol),delay (days),-10.30604761904762,0.12284633752866042,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",3 Shape only (same vol),extra switches,5.16,0.5580072646753347,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",4 Mixed vol + shape,ARI all,0.18435206415364885,0.0037809014320373535,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",4 Mixed vol + shape,ARI clean,0.33571089514610153,0.0010271072387695312,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",4 Mixed vol + shape,delay (days),-10.381634920634921,0.10139739513397217,25
+"Ours, t = 100","Prakash et al. (k = 3, extended n)",4 Mixed vol + shape,extra switches,-1.44,0.7263894395174797,25
+"Ours, t = 500","Ours, t = 100",All 100,ARI all,0.00041493353363944885,0.5079953501150993,100
+"Ours, t = 500","Ours, t = 100",All 100,ARI clean,-0.0002703273428331471,0.7432922987926105,100
+"Ours, t = 500","Ours, t = 100",All 100,delay (days),-0.47268650793650735,0.7287457963908693,100
+"Ours, t = 500","Ours, t = 100",All 100,extra switches,1.65,0.29818927273998874,100
+"Ours, t = 500","Ours, t = 100","1 Vol only, Gaussian",ARI all,0.015724113272418412,0.11376991088260596,25
+"Ours, t = 500","Ours, t = 100","1 Vol only, Gaussian",ARI clean,0.030718684727823797,0.3328797545683888,25
+"Ours, t = 500","Ours, t = 100","1 Vol only, Gaussian",delay (days),0.11476190476190495,0.8752911852109797,25
+"Ours, t = 500","Ours, t = 100","1 Vol only, Gaussian",extra switches,-3.0,0.1275933701914967,25
+"Ours, t = 500","Ours, t = 100","2 Vol, GARCH + t(5)",ARI all,-0.006451616441287538,0.5782062411308289,25
+"Ours, t = 500","Ours, t = 100","2 Vol, GARCH + t(5)",ARI clean,-0.009061440892697186,0.7970684943591221,25
+"Ours, t = 500","Ours, t = 100","2 Vol, GARCH + t(5)",delay (days),-3.0023492063492068,0.5633423630007264,25
+"Ours, t = 500","Ours, t = 100","2 Vol, GARCH + t(5)",extra switches,1.84,0.2993185621285327,25
+"Ours, t = 500","Ours, t = 100",3 Shape only (same vol),ARI all,0.025320418183053656,0.3155263919366913,25
+"Ours, t = 500","Ours, t = 100",3 Shape only (same vol),ARI clean,0.027688584321961952,0.3944257624523617,25
+"Ours, t = 500","Ours, t = 100",3 Shape only (same vol),delay (days),-1.2454761904761902,1.0,25
+"Ours, t = 500","Ours, t = 100",3 Shape only (same vol),extra switches,5.84,0.23008647604660615,25
+"Ours, t = 500","Ours, t = 100",4 Mixed vol + shape,ARI all,-0.03293318087962674,0.7379536388336091,25
+"Ours, t = 500","Ours, t = 100",4 Mixed vol + shape,ARI clean,-0.05042713752842115,0.9404809859004396,25
+"Ours, t = 500","Ours, t = 100",4 Mixed vol + shape,delay (days),2.2423174603174605,0.02304597104202077,25
+"Ours, t = 500","Ours, t = 100",4 Mixed vol + shape,extra switches,1.92,0.30792498827682036,25
+"Ours, t = 500",Prakash et al. (k = 3),All 100,ARI all,0.08891339026531062,0.00010076375400562273,100
+"Ours, t = 500",Prakash et al. (k = 3),All 100,ARI clean,0.2259014734105228,3.6218683262649065e-11,100
+"Ours, t = 500",Prakash et al. (k = 3),All 100,delay (days),0.9953452380952377,0.07513190259496996,100
+"Ours, t = 500",Prakash et al. (k = 3),All 100,extra switches,-12.18,0.00022757666883020653,100
+"Ours, t = 500",Prakash et al. (k = 3),"1 Vol only, Gaussian",ARI all,0.044385445334569874,0.457846462726593,25
+"Ours, t = 500",Prakash et al. (k = 3),"1 Vol only, Gaussian",ARI clean,0.21129790215725788,2.2113323211669922e-05,25
+"Ours, t = 500",Prakash et al. (k = 3),"1 Vol only, Gaussian",delay (days),6.456333333333333,0.0005884351465884493,25
+"Ours, t = 500",Prakash et al. (k = 3),"1 Vol only, Gaussian",extra switches,-23.76,6.786044426963771e-05,25
+"Ours, t = 500",Prakash et al. (k = 3),"2 Vol, GARCH + t(5)",ARI all,0.021253398881446145,0.25210392475128174,25
+"Ours, t = 500",Prakash et al. (k = 3),"2 Vol, GARCH + t(5)",ARI clean,0.06799055403465579,0.00963503122329712,25
+"Ours, t = 500",Prakash et al. (k = 3),"2 Vol, GARCH + t(5)",delay (days),9.820984126984126,0.002507925033569336,25
+"Ours, t = 500",Prakash et al. (k = 3),"2 Vol, GARCH + t(5)",extra switches,-18.72,2.8240452781284356e-05,25
+"Ours, t = 500",Prakash et al. (k = 3),3 Shape only (same vol),ARI all,0.1293894645443311,0.002025127410888672,25
+"Ours, t = 500",Prakash et al. (k = 3),3 Shape only (same vol),ARI clean,0.25571375322627454,0.000429689884185791,25
+"Ours, t = 500",Prakash et al. (k = 3),3 Shape only (same vol),delay (days),-9.714857142857143,0.07186063822585158,25
+"Ours, t = 500",Prakash et al. (k = 3),3 Shape only (same vol),extra switches,2.8,0.6473263579784676,25
+"Ours, t = 500",Prakash et al. (k = 3),4 Mixed vol + shape,ARI all,0.16062525230089544,0.010510802268981934,25
+"Ours, t = 500",Prakash et al. (k = 3),4 Mixed vol + shape,ARI clean,0.36860368422390294,0.00012022256851196289,25
+"Ours, t = 500",Prakash et al. (k = 3),4 Mixed vol + shape,delay (days),-2.5810793650793653,0.9090113066460508,25
+"Ours, t = 500",Prakash et al. (k = 3),4 Mixed vol + shape,extra switches,-9.04,0.1657600858624939,25
+"Ours, t = 500",Prakash et al. (eigengap k),All 100,ARI all,0.2701258216428044,5.212123976394902e-14,100
+"Ours, t = 500",Prakash et al. (eigengap k),All 100,ARI clean,0.45839425925762,1.388094252106645e-15,100
+"Ours, t = 500",Prakash et al. (eigengap k),All 100,delay (days),-20.68546428571429,7.265466461185342e-10,100
+"Ours, t = 500",Prakash et al. (eigengap k),All 100,extra switches,10.53,4.744841619932094e-07,100
+"Ours, t = 500",Prakash et al. (eigengap k),"1 Vol only, Gaussian",ARI all,0.386486870728876,2.664327621459961e-05,25
+"Ours, t = 500",Prakash et al. (eigengap k),"1 Vol only, Gaussian",ARI clean,0.6833893331430542,1.6469406628669458e-05,25
+"Ours, t = 500",Prakash et al. (eigengap k),"1 Vol only, Gaussian",delay (days),-21.89995238095238,0.0012433854792003862,25
+"Ours, t = 500",Prakash et al. (eigengap k),"1 Vol only, Gaussian",extra switches,4.88,0.009346701018020027,25
+"Ours, t = 500",Prakash et al. (eigengap k),"2 Vol, GARCH + t(5)",ARI all,0.17567012705778626,1.9669532775878906e-06,25
+"Ours, t = 500",Prakash et al. (eigengap k),"2 Vol, GARCH + t(5)",ARI clean,0.24690571552727125,1.9669532775878906e-06,25
+"Ours, t = 500",Prakash et al. (eigengap k),"2 Vol, GARCH + t(5)",delay (days),-21.142825396825398,0.002025127410888672,25
+"Ours, t = 500",Prakash et al. (eigengap k),"2 Vol, GARCH + t(5)",extra switches,9.4,0.007409780091509189,25
+"Ours, t = 500",Prakash et al. (eigengap k),3 Shape only (same vol),ARI all,0.15380481987791159,0.0014527440071105957,25
+"Ours, t = 500",Prakash et al. (eigengap k),3 Shape only (same vol),ARI clean,0.28543369747237496,0.0006067668456360628,25
+"Ours, t = 500",Prakash et al. (eigengap k),3 Shape only (same vol),delay (days),-13.275523809523811,0.017713670332261764,25
+"Ours, t = 500",Prakash et al. (eigengap k),3 Shape only (same vol),extra switches,14.56,0.0526661352033665,25
+"Ours, t = 500",Prakash et al. (eigengap k),4 Mixed vol + shape,ARI all,0.36454146890664374,3.2782554626464844e-06,25
+"Ours, t = 500",Prakash et al. (eigengap k),4 Mixed vol + shape,ARI clean,0.6178482908877795,1.9669532775878906e-06,25
+"Ours, t = 500",Prakash et al. (eigengap k),4 Mixed vol + shape,delay (days),-26.42355555555556,0.00035503938074694144,25
+"Ours, t = 500",Prakash et al. (eigengap k),4 Mixed vol + shape,extra switches,13.28,0.001635310075720074,25
+"Ours, t = 500","k-means, volatility",All 100,ARI all,0.0681149039927549,2.1582542412854836e-06,100
+"Ours, t = 500","k-means, volatility",All 100,ARI clean,0.08342938428636891,0.0004191723394506337,100
+"Ours, t = 500","k-means, volatility",All 100,delay (days),-2.346337301587302,0.009422616910098106,100
+"Ours, t = 500","k-means, volatility",All 100,extra switches,-1.95,0.4167907920687184,100
+"Ours, t = 500","k-means, volatility","1 Vol only, Gaussian",ARI all,0.0654050077298096,8.803606033325195e-05,25
+"Ours, t = 500","k-means, volatility","1 Vol only, Gaussian",ARI clean,0.03631116014230898,0.029774460841846637,25
+"Ours, t = 500","k-means, volatility","1 Vol only, Gaussian",delay (days),-5.030904761904762,7.960400793400146e-05,25
+"Ours, t = 500","k-means, volatility","1 Vol only, Gaussian",extra switches,-1.84,0.31541629986169506,25
+"Ours, t = 500","k-means, volatility","2 Vol, GARCH + t(5)",ARI all,0.028396077078819984,0.14091521501541138,25
+"Ours, t = 500","k-means, volatility","2 Vol, GARCH + t(5)",ARI clean,0.024237888257571578,0.3525196313858032,25
+"Ours, t = 500","k-means, volatility","2 Vol, GARCH + t(5)",delay (days),-1.1593968253968254,0.7970279724237102,25
+"Ours, t = 500","k-means, volatility","2 Vol, GARCH + t(5)",extra switches,4.52,0.007322878447527907,25
+"Ours, t = 500","k-means, volatility",3 Shape only (same vol),ARI all,0.1015955049465419,0.00963503122329712,25
+"Ours, t = 500","k-means, volatility",3 Shape only (same vol),ARI clean,0.16540069791001188,0.0041751861572265625,25
+"Ours, t = 500","k-means, volatility",3 Shape only (same vol),delay (days),-0.47128571428571375,0.8191929678595481,25
+"Ours, t = 500","k-means, volatility",3 Shape only (same vol),extra switches,-13.0,0.0038979620828726866,25
+"Ours, t = 500","k-means, volatility",4 Mixed vol + shape,ARI all,0.07706302621584808,0.02027493715286255,25
+"Ours, t = 500","k-means, volatility",4 Mixed vol + shape,ARI clean,0.10776779083558323,0.11993378400802612,25
+"Ours, t = 500","k-means, volatility",4 Mixed vol + shape,delay (days),-2.723761904761905,0.1134914755821228,25
+"Ours, t = 500","k-means, volatility",4 Mixed vol + shape,extra switches,2.52,0.40183287287523217,25
+"Ours, t = 500","k-means, vol + skew + kurtosis",All 100,ARI all,0.1918353960699457,1.0190798845264633e-12,100
+"Ours, t = 500","k-means, vol + skew + kurtosis",All 100,ARI clean,0.29796300249058083,1.0811359686711028e-11,100
+"Ours, t = 500","k-means, vol + skew + kurtosis",All 100,delay (days),-6.454869047619049,0.00619061521615829,100
+"Ours, t = 500","k-means, vol + skew + kurtosis",All 100,extra switches,-2.35,0.1327958103211265,100
+"Ours, t = 500","k-means, vol + skew + kurtosis","1 Vol only, Gaussian",ARI all,0.3813352889297901,1.1324882507324219e-06,25
+"Ours, t = 500","k-means, vol + skew + kurtosis","1 Vol only, Gaussian",ARI clean,0.6458604552986382,1.7881393432617188e-07,25
+"Ours, t = 500","k-means, vol + skew + kurtosis","1 Vol only, Gaussian",delay (days),-6.2721904761904765,0.3010854851057815,25
+"Ours, t = 500","k-means, vol + skew + kurtosis","1 Vol only, Gaussian",extra switches,-19.2,1.4709564195562623e-05,25
+"Ours, t = 500","k-means, vol + skew + kurtosis","2 Vol, GARCH + t(5)",ARI all,0.1390340736696728,1.7881393432617188e-07,25
+"Ours, t = 500","k-means, vol + skew + kurtosis","2 Vol, GARCH + t(5)",ARI clean,0.18609323012869697,0.00016230344772338867,25
+"Ours, t = 500","k-means, vol + skew + kurtosis","2 Vol, GARCH + t(5)",delay (days),-1.5036190476190476,0.3530866710827941,25
+"Ours, t = 500","k-means, vol + skew + kurtosis","2 Vol, GARCH + t(5)",extra switches,-1.32,0.6809283437319373,25
+"Ours, t = 500","k-means, vol + skew + kurtosis",3 Shape only (same vol),ARI all,0.12131853364380399,0.003859525141790109,25
+"Ours, t = 500","k-means, vol + skew + kurtosis",3 Shape only (same vol),ARI clean,0.1744432422921184,0.0024010672836160683,25
+"Ours, t = 500","k-means, vol + skew + kurtosis",3 Shape only (same vol),delay (days),-12.80709523809524,0.04156975162896875,25
+"Ours, t = 500","k-means, vol + skew + kurtosis",3 Shape only (same vol),extra switches,12.76,0.005201932998756709,25
+"Ours, t = 500","k-means, vol + skew + kurtosis",4 Mixed vol + shape,ARI all,0.12565368803651597,0.0018156766891479492,25
+"Ours, t = 500","k-means, vol + skew + kurtosis",4 Mixed vol + shape,ARI clean,0.18545508224286983,0.014722049236297607,25
+"Ours, t = 500","k-means, vol + skew + kurtosis",4 Mixed vol + shape,delay (days),-5.236571428571429,0.19081425666809082,25
+"Ours, t = 500","k-means, vol + skew + kurtosis",4 Mixed vol + shape,extra switches,-1.64,0.5108085949985217,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",All 100,ARI all,0.08612802804052311,6.554735653993199e-05,100
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",All 100,ARI clean,0.16816501333677142,4.3278852962324e-07,100
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",All 100,delay (days),-3.8646190476190476,0.4703173050599073,100
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",All 100,extra switches,-2.07,0.20821494998453094,100
+"Ours, t = 500","Prakash et al. (k = 3, extended n)","1 Vol only, Gaussian",ARI all,0.07667155842648515,0.04215019941329956,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)","1 Vol only, Gaussian",ARI clean,0.1503389332144824,0.0013742758758316944,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)","1 Vol only, Gaussian",delay (days),-0.998142857142857,0.4650691808306914,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)","1 Vol only, Gaussian",extra switches,-13.48,0.0002975489259769304,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)","2 Vol, GARCH + t(5)",ARI all,0.01167428559738632,0.457846462726593,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)","2 Vol, GARCH + t(5)",ARI clean,0.02534196292697872,0.20993918180465698,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)","2 Vol, GARCH + t(5)",delay (days),5.230507936507937,0.027806895026997194,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)","2 Vol, GARCH + t(5)",extra switches,-6.28,0.015376952129270633,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",3 Shape only (same vol),ARI all,0.10474738486419886,0.00806879997253418,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",3 Shape only (same vol),ARI clean,0.2116953995879442,0.0027848482131958008,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",3 Shape only (same vol),delay (days),-11.55152380952381,0.034490871763967416,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",3 Shape only (same vol),extra switches,11.0,0.13527916309352314,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",4 Mixed vol + shape,ARI all,0.15141888327402214,0.01597297191619873,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",4 Mixed vol + shape,ARI clean,0.2852837576176803,0.003419220447540283,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",4 Mixed vol + shape,delay (days),-8.13931746031746,0.3129483293204478,25
+"Ours, t = 500","Prakash et al. (k = 3, extended n)",4 Mixed vol + shape,extra switches,0.48,0.8400073558203478,25
