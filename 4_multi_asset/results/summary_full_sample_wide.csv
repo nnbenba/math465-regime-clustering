@@ -1,0 +1,4 @@
+,,switches,switches,switches,switches,switches,switches,silhouette,silhouette,silhouette,silhouette,silhouette,silhouette,eta2 log|r|,eta2 log|r|,eta2 log|r|,eta2 log|r|,eta2 log|r|,eta2 log|r|
+method,,Ours t=100,Ours t=10,Prakash k=3,k-means vol,k-means v+s+k,Prakash eigengap (k=4),Ours t=100,Ours t=10,Prakash k=3,k-means vol,k-means v+s+k,Prakash eigengap (k=4),Ours t=100,Ours t=10,Prakash k=3,k-means vol,k-means v+s+k,Prakash eigengap (k=4)
+group,asset,,,,,,,,,,,,,,,,,,
+Reference,S&P 500,29.0,25.0,18.0,48.0,71.0,21.0,0.462689059274654,0.4819005954171186,0.3120278986651641,0.5231618034205652,0.0553988860610439,0.2415064603646447,0.0985321815711141,0.0939074682546802,0.1388408146878595,0.0922620200253315,0.0665119304336714,0.1542567992862443
