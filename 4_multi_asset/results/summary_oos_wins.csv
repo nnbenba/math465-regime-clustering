@@ -1,0 +1,10 @@
+metric,baseline,ours better (new assets)
+silhouette,Prakash (fixed k),0/0
+silhouette,"k-means, volatility",0/0
+silhouette,"k-means, vol + skew + kurtosis",0/0
+fwd-vol eta2,Prakash (fixed k),0/0
+fwd-vol eta2,"k-means, volatility",0/0
+fwd-vol eta2,"k-means, vol + skew + kurtosis",0/0
+switches,Prakash (fixed k),0/0
+switches,"k-means, volatility",0/0
+switches,"k-means, vol + skew + kurtosis",0/0
