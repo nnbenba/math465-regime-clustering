@@ -11,7 +11,7 @@ The folders follow the order the project was built in.
 | Folder | Stage | What's in it |
 |---|---|---|
 | `1_original/` | Original project (Oct to Nov 4) | `math465proj.py` (main script: Wasserstein affinity, diffusion-map clustering, k-means baseline, ARI), `sp500_daily_2007_2020.csv` (data), and the early notebook `Math 465 Project.ipynb` |
-| `2_writeup/` | Paper (Nov 23) | `writeup.tex` / `writeup.pdf`, figures, and `code/` with the synthetic benchmarks and tuning scripts (`synth*.py`, `tune_*.py`, `compare*.py`, `quality.py`, `prakash_lib.py`, `mood.py`, `thresholds.py`) |
+| `2_writeup/` | Paper (Nov 23, updated Dec 9 to the latest draft) | `writeup.tex` / `writeup.pdf`, figures (`fig_methods_real.pdf`, `fig_methods_synth.pdf`, `synth_ari.pdf`), and `code/` with the synthetic benchmarks and tuning scripts (`synth*.py`, `tune_*.py`, `compare*.py`, `quality.py`, `prakash_lib.py`, `mood.py`, `thresholds.py`) |
 | `3a_prakash_oos/` | Follow-up (Nov 30) | Out-of-sample Prakash et al. baseline on real data (`prakash_oos.py`, `tune_t_base.py`), with results and figures. See its README. |
 | `3b_synthetic_oos/` | Follow-up (Nov 30) | Fully out-of-sample synthetic benchmark (`run_benchmark.py`, `oos_lib.py`, `verify_no_leakage.py`, table and figure scripts), with results and figures. See its README. |
 
