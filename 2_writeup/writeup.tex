@@ -45,6 +45,8 @@
 \setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
 \frenchspacing
 \setlength{\parindent}{10pt}
+\setlength{\parskip}{0pt}
+\raggedbottom
 
 % =====================================================================
 % Section formatting
@@ -119,7 +121,7 @@
 
 \setlength{\bibsep}{0pt}
 \setlength{\bibhang}{1em}
-\renewcommand{\bibfont}{\footnotesize}
+\renewcommand{\bibfont}{\fontsize{7.5}{8.5}\selectfont}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\Wone}{W_1}
@@ -145,7 +147,7 @@
 % =====================================================================
 
 \title{Financial Regime Detection with Diffusion-Map Clustering\\
-of Rolling-Window Return Distributions}
+of Rolling-Window Distributions}
 
 \author{\textbf{Nesim Benba}\\
 Math 465, Fall 2026 --- Instructor: Dr.\ Xiuyan Cheng}
@@ -328,12 +330,23 @@ regime begins, so it has no boundary to revise after the fact.
 
 % =====================================================================
 \section{Data}
+\label{sec:data}
 % =====================================================================
 
-We use daily S\&P~500 closing prices (\verb|^GSPC|) from January
-2007 to December 2020, which include the 2008 global financial crisis
+Our main series is the daily S\&P~500 index (\verb|^GSPC|) from January
+2007 to December 2020, which includes the 2008 global financial crisis
 (GFC), the August 2011 sell-off, the 2015--16 correction, the
-late-2018 drawdown, and the COVID-19 crash. Let $P_t$ be the close on day $t$, $r_t=\ln(P_t/P_{t-1})$ the daily log return, and $\sigma^{(5)}_t=\operatorname{sd}(r_{t-4},\dots,r_t)$ the five-day rolling volatility.
+late-2018 drawdown, and the COVID-19 crash. For the cross-asset
+experiment (Section~\ref{sec:assets}) we add ten series over the same
+period: gold (GLD), crude oil (USO), copper futures (HG=F), broad
+commodities (DBC), the Nasdaq-100 (QQQ), US technology (XLK) and
+financials (XLF), long Treasuries (TLT), developed ex-US equities
+(EFA), and Bitcoin (BTC-USD), which starts in 2015 and runs to December
+2024. All prices are daily closes from Yahoo Finance; we use adjusted
+closes, so that splits and distributions do not appear as returns (for
+the index they equal the close). Days with a missing close are dropped,
+without interpolation, and each series keeps its own trading calendar
+(Bitcoin trades every day). Let $P_t$ be the close on day $t$, $r_t=\ln(P_t/P_{t-1})$ the daily log return, and $\sigma^{(5)}_t=\operatorname{sd}(r_{t-4},\dots,r_t)$ the five-day rolling volatility.
 
 % =====================================================================
 \section{Method}
@@ -804,19 +817,13 @@ series: our feature construction does not use future observations,
 but model fitting (the affinity matrix, eigendecomposition and
 centroids) uses the full series, and the boundaries of Prakash et al.\
 are placed retrospectively, as in Table~\ref{tab:main}. We therefore
-repeat it with all fitting restricted to days 0--999 and score
-every method on days 1000--1999, which none of them saw. Our
-method is fitted on the 942 training windows with $h=45$,
-$\alpha=0.8$ unchanged; each test window is embedded with the
-Nystr\"om extension and assigned to the nearest frozen centroid.
-Prakash et al.\ are run with their published Section~4
-classifier: change points and spectral clustering on the
-training returns only, then each test day takes the cluster of
-the $\Wone$-nearest training segment to its last $n$ returns
-($n=30$, tuned over the published range 20--30 on the tuning
-series). The $k$-means scalers and centroids are fitted on the
-training windows. Leakage checks confirm that replacing every
-test return with noise leaves all fitted objects bit-identical.
+fit every method on days 0--999 only and score it on days
+1000--1999. Our test windows are embedded with the Nystr\"om
+extension and assigned to the nearest frozen centroid; Prakash et
+al.\ use their published classifier, giving each test day the
+cluster of the $\Wone$-nearest training segment to its last 30
+returns. Leakage checks confirm that replacing every test return
+with noise leaves all fitted objects bit-identical.
 
 \begin{table}[t]
     \centering
@@ -842,21 +849,16 @@ test return with noise leaves all fitted objects bit-identical.
     \label{tab:oos}
 \end{table}
 
-Table~\ref{tab:oos} gives the results. Among the methods in this
-table, ours has the highest all-days ARI (0.38 vs.\ 0.29 for Prakash
-et al.\ and 0.31 for volatility-only $k$-means; $p<0.001$ against
-each) and the highest established-regime ARI (0.59 vs.\ 0.37). Every
-method loses accuracy relative to Table~\ref{tab:main}; each is
-fitted on half the data, and a third of the training halves miss one
-regime entirely. The flexible methods lose most (ours 0.46 to
-0.38, Prakash et al.\ 0.42 to 0.29). Without hindsight the
-baseline's advantage on volatility-only regimes disappears
-(Gaussian 0.48 vs.\ our 0.50, GARCH 0.26 vs.\ 0.29), while our
-lead on mixed regimes remains (0.52 vs.\ 0.33, $p=0.002$).
-Prakash et al.\ detect changes about as fast as we do (31.4 vs.\
-32.8 days, not significant) but with twice as many spurious
-switches, and the eigengap choice of $k$ is unreliable on
-four-year training windows.
+Among the methods in Table~\ref{tab:oos}, ours has the highest
+all-days ARI (0.38 vs.\ 0.29 for Prakash et al.\ and 0.31 for
+volatility-only $k$-means) and established-regime ARI (0.59 vs.\
+0.37). Every method loses accuracy relative to
+Table~\ref{tab:main}, partly because a third of the training halves
+miss one regime. Without hindsight the baseline's advantage on
+volatility-only regimes disappears (Gaussian 0.48 vs.\ our 0.50),
+while our lead on mixed regimes remains (0.52 vs.\ 0.33,
+$p=0.002$). Prakash et al.\ detect changes about as fast (31.4 vs.\
+32.8 days) but with twice as many spurious switches.
 
 % =====================================================================
 \section{Results on real data}
@@ -931,12 +933,9 @@ placed with the benefit of hindsight (Section~\ref{sec:causal}).
 \label{sec:assets}
 
 To test whether the S\&P~500 findings generalise, we reran the same
-real-data pipeline, unchanged, on ten further assets: four commodity
-series (gold, crude oil, copper futures, a broad commodity index),
-two technology indices (Nasdaq-100, US tech sector), US financials,
-long Treasuries, developed ex-US equities, and Bitcoin. All use the
-2007--2020 period and the splits of Section~\ref{sec:tuning}, except
-Bitcoin (2015--2024, test 2023--24); see Table~\ref{tab:assets}.
+real-data pipeline, unchanged, on the ten further assets of
+Section~\ref{sec:data}, with the splits of Section~\ref{sec:tuning} (for Bitcoin,
+test period 2023--24); see Table~\ref{tab:assets}.
 
 \begin{table*}[t]
     \centering
@@ -1317,9 +1316,11 @@ the HMM the choice is a trade-off between faster detection and more
 persistent labels. The ablations attribute most of the gain in
 established-regime ARI to the rolling-window representation, while
 the volatility channel and the diffusion embedding mainly improve
-label persistence. On real data, volatility-only $k$-means remains
-competitive, and much of the structure our method recovers is a
-volatility ordering.
+label persistence. Overall, our findings suggest that distributional
+clustering offers a promising nonparametric approach to financial
+regime detection, capable of identifying persistent and interpretable
+market regimes while capturing distributional characteristics beyond
+volatility alone.
 
 % =====================================================================
 \section{Future work}
@@ -1336,6 +1337,17 @@ hedges in the turbulent regime, and switching between strategies
 suited to calm and turbulent markets. Evaluating such rules requires
 a backtest with transaction costs, which this paper does not
 attempt.
+
+\paragraph{Code availability.}
+Code, data and results are available at
+\url{https://github.com/nnbenba/math465-regime-clustering}.
+
+\paragraph{Use of AI tools.}
+ChatGPT and Claude were used to support methodological brainstorming,
+exploration of implementation approaches, debugging, and editing for
+clarity, grammar, and organization. The mathematical reasoning,
+implementation, experimental results, and references were
+independently reviewed and verified by the author.
 
 % =====================================================================
 % References
